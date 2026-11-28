@@ -1,0 +1,5 @@
+# Publica a pasta .well-known (o Jekyll ignora pastas com ponto por padrão).
+# Necessária para o arquivo apple-app-site-association (Universal Links do app).
+# Nenhuma outra configuração do site é alterada.
+include:
+  - .well-known
