@@ -4,7 +4,9 @@
       {
         "appIDs": ["Y7HAPN5H5B.app.artyrun"],
         "components": [
-          { "/": "/auth/*", "comment": "Confirmação de cadastro e recuperação de senha do app ArtyRun" }
+          { "/": "/auth/*", "comment": "Confirmação de cadastro e recuperação de senha do app ArtyRun" },
+          { "/": "/convite", "comment": "Convite para grupo do app ArtyRun" },
+          { "/": "/convite/*", "comment": "Convite para grupo do app ArtyRun" }
         ]
       }
     ]
