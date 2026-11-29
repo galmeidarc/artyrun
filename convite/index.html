@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Página de apoio dos convites de grupo do app. Não dá acesso a nada sozinha:
+  <!-- Página de apoio dos convites para desafios do app. Não dá acesso a nada sozinha:
        o convite só é validado dentro do app ArtyRun, com a pessoa logada.
-       O único script apenas mostra na tela o código que já está no endereço
-       (textContent, sem enviar nada a lugar nenhum). Sem recursos externos. -->
+       O único script mostra na tela o código que já está no endereço (textContent)
+       e permite copiá-lo; nada é enviado a lugar nenhum. Sem recursos externos. -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#FAF6ED">
-  <title>Convite para o ArtyRun</title>
+  <title>Convite para um desafio do ArtyRun</title>
   <style>
     :root { color-scheme: light; }
     body { margin: 0; background: #FAF6ED; color: #171613; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
@@ -22,22 +22,24 @@
     ol { padding-left: 20px; color: #37332D; font-size: 16px; line-height: 1.6; }
     li { margin-bottom: 10px; }
     .code { font-family: Georgia, "Times New Roman", serif; font-size: 34px; letter-spacing: 3px; color: #171613; border: 1px solid #DED7C8; border-radius: 17px; padding: 18px; text-align: center; margin: 8px 0 24px; }
-    .code[hidden] { display: none; }
+    .code[hidden], .copy[hidden] { display: none; }
+    .copy { display: block; width: 100%; min-height: 48px; margin: -12px 0 24px; border: 1px solid #DED7C8; border-radius: 24px; background: #FFFDF8; color: #171613; font-size: 16px; font-weight: 600; }
     .habit { font-family: Georgia, "Times New Roman", serif; font-style: italic; color: #171613; margin-top: 40px; }
   </style>
 </head>
 <body>
   <main>
     <div class="logo" aria-label="ArtyRun"><b>Arty</b>Run</div>
-    <h1>Você recebeu um convite para um grupo.</h1>
-    <p>Os grupos do ArtyRun são privados e funcionam dentro do aplicativo.</p>
+    <h1>Você recebeu um convite para um desafio.</h1>
+    <p>Pratique arte junto com quem convidou você. Os desafios funcionam dentro do app ArtyRun.</p>
     <div class="code" id="code" hidden aria-label="Código do convite"></div>
+    <button class="copy" id="copy" type="button" hidden>Copiar código</button>
     <ol>
-      <li>Abra o <strong>ArtyRun</strong> no seu iPhone e entre na sua conta.</li>
-      <li>Vá em <strong>Feed</strong> e toque em <strong>+ Criar ou entrar</strong>.</li>
-      <li>Digite o <strong>código do convite</strong> e toque em <strong>Entrar no grupo</strong>.</li>
+      <li>Copie o código acima e guarde-o.</li>
+      <li>Instale o <strong>ArtyRun</strong> no iPhone, abra o app e entre ou crie sua conta.</li>
+      <li>No <strong>Feed</strong>, toque em <strong>Entrar com código</strong>, cole o código e toque em <strong>Participar</strong>.</li>
     </ol>
-    <p>Se o app estiver instalado, tocar no link do convite pelo iPhone já abre o ArtyRun. O convite vale por 7 dias.</p>
+    <p>Se o app já estiver instalado, tocar no link do convite pelo iPhone abre o ArtyRun direto no desafio. O convite vale por 7 dias.</p>
     <p class="habit">arte é hábito.</p>
   </main>
   <script>
@@ -47,6 +49,13 @@
         var el = document.getElementById('code');
         el.textContent = c.slice(0, 4) + ' ' + c.slice(4);
         el.hidden = false;
+        var btn = document.getElementById('copy');
+        if (navigator.clipboard) {
+          btn.hidden = false;
+          btn.addEventListener('click', function () {
+            navigator.clipboard.writeText(c).then(function () { btn.textContent = 'Código copiado!'; });
+          });
+        }
       }
     })();
   </script>
