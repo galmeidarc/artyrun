@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Página de apoio dos convites de grupo do app. Não dá acesso a nada sozinha:
+       o convite só é validado dentro do app ArtyRun, com a pessoa logada.
+       O único script apenas mostra na tela o código que já está no endereço
+       (textContent, sem enviar nada a lugar nenhum). Sem recursos externos. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#FAF6ED">
+  <title>Convite para o ArtyRun</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; background: #FAF6ED; color: #171613; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+    main { max-width: 440px; margin: 0 auto; padding: 56px 24px; }
+    .logo { font-size: 28px; margin-bottom: 40px; }
+    .logo b { font-family: Georgia, "Times New Roman", serif; font-weight: 900; letter-spacing: -1px; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 33px; line-height: 1.12; letter-spacing: -1.3px; margin: 0 0 16px; }
+    p { color: #716B63; font-size: 16px; line-height: 1.6; margin: 0 0 16px; }
+    ol { padding-left: 20px; color: #37332D; font-size: 16px; line-height: 1.6; }
+    li { margin-bottom: 10px; }
+    .code { font-family: Georgia, "Times New Roman", serif; font-size: 34px; letter-spacing: 3px; color: #171613; border: 1px solid #DED7C8; border-radius: 17px; padding: 18px; text-align: center; margin: 8px 0 24px; }
+    .code[hidden] { display: none; }
+    .habit { font-family: Georgia, "Times New Roman", serif; font-style: italic; color: #171613; margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo" aria-label="ArtyRun"><b>Arty</b>Run</div>
+    <h1>Você recebeu um convite para um grupo.</h1>
+    <p>Os grupos do ArtyRun são privados e funcionam dentro do aplicativo.</p>
+    <div class="code" id="code" hidden aria-label="Código do convite"></div>
+    <ol>
+      <li>Abra o <strong>ArtyRun</strong> no seu iPhone e entre na sua conta.</li>
+      <li>Vá em <strong>Descobrir &gt; Meus grupos &gt; Criar ou entrar</strong>.</li>
+      <li>Digite o <strong>código do convite</strong> e toque em <strong>Entrar no grupo</strong>.</li>
+    </ol>
+    <p>Se o app estiver instalado, tocar no link do convite pelo iPhone já abre o ArtyRun. O convite vale por 7 dias.</p>
+    <p class="habit">arte é hábito.</p>
+  </main>
+  <script>
+    (function () {
+      var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (c.length === 8) {
+        var el = document.getElementById('code');
+        el.textContent = c.slice(0, 4) + ' ' + c.slice(4);
+        el.hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>
