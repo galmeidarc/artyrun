@@ -6,7 +6,13 @@
         "components": [
           { "/": "/auth/*", "comment": "Confirmação de cadastro e recuperação de senha do app ArtyRun" },
           { "/": "/convite", "comment": "Convite para grupo do app ArtyRun" },
-          { "/": "/convite/*", "comment": "Convite para grupo do app ArtyRun" }
+          { "/": "/convite/*", "comment": "Convite para grupo do app ArtyRun" },
+          { "/": "/p", "comment": "Registro público do app ArtyRun" },
+          { "/": "/p/*", "comment": "Registro público do app ArtyRun" },
+          { "/": "/artista", "comment": "Perfil artístico do app ArtyRun" },
+          { "/": "/artista/*", "comment": "Perfil artístico do app ArtyRun" },
+          { "/": "/desafio", "comment": "Desafio oficial do app ArtyRun" },
+          { "/": "/desafio/*", "comment": "Desafio oficial do app ArtyRun" }
         ]
       }
     ]

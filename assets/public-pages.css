@@ -1,0 +1,51 @@
+/* Páginas públicas do app (registro, artista, desafio oficial). Mesma identidade
+   do site V2.1 (tokens, tipografia Georgia + sistema, flor). Sem recursos externos. */
+:root{--paper:#FAF6ED;--ink:#171613;--muted:#716B63;--line:#DED7C8;--white:#FFFDF8;--lav:#BBA1DF;--soft:#EFE7F2;--yellow:#F5CD62;--sage:#CBD1AA;--coral:#F3A998}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Arial,sans-serif}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #4B62CE;outline-offset:4px}
+h1,h2,h3,p{margin:0}
+p{color:var(--muted)}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.brand{display:inline-flex;align-items:center;text-decoration:none;font-size:34px;letter-spacing:-2px;line-height:1}
+.brand b{font-family:Georgia,serif}
+.brand .mark{width:29px;height:29px;margin:-15px 0 0 5px}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:82px;gap:20px}
+.pill{display:inline-block;border:1px solid var(--ink);border-radius:99px;padding:12px 22px;text-decoration:none;font-weight:650;font-size:14px;background:var(--ink);color:var(--white)}
+.pill.light{background:transparent;color:var(--ink);border-color:var(--line)}
+.preview{background:var(--ink);color:var(--paper);text-align:center;font-size:11px;padding:6px 12px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:var(--muted)}
+.page{max-width:760px;padding:48px 0 24px}
+.title{font:400 clamp(36px,6vw,64px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:14px 0 14px}
+.state{padding:40px 0;font-size:18px}
+.post{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:18px;max-width:560px}
+.author{display:flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:14px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:18px Georgia,serif;color:#51465F;flex:none}
+.author strong{display:block;font-size:15px}
+.author span{font-size:13px;color:var(--muted)}
+.photo{width:100%;border-radius:16px;overflow:hidden;background:#EEE9E1;aspect-ratio:4/3}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.default{width:100%;height:100%;display:grid;place-items:center;align-content:center;gap:10px;background:#F0E9E2;font:italic 20px Georgia,serif}
+.default .mark{width:64px;height:64px}
+.caption{color:var(--ink);margin-top:14px;white-space:pre-line;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{background:var(--soft);border-radius:99px;padding:4px 12px;font-size:13px;color:#51465F}
+.meta{font-size:14px;margin-top:6px}
+.bio{font-size:18px;max-width:560px;white-space:pre-line;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:24px;max-width:560px}
+.grid a{display:block;aspect-ratio:1;background:#F0E9E2;overflow:hidden}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid .default .mark{width:30px;height:30px}
+.goal{background:var(--soft);border-radius:20px;padding:22px;margin:22px 0;max-width:560px}
+.goal strong{display:block;font:36px Georgia,serif}
+.cta{border-top:1px solid var(--line);margin-top:48px;padding:48px 0 64px}
+.cta h2{font:400 clamp(30px,4.5vw,48px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:12px 0}
+.cta p{max-width:520px;margin-bottom:22px}
+footer{border-top:1px solid var(--line);padding:30px 0}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer nav{display:flex;flex-wrap:wrap;gap:18px;font-size:13px}
+footer a{text-decoration:none}
+[hidden]{display:none!important}
+@media(max-width:760px){.wrap{width:calc(100% - 36px)}.top .wrap{min-height:70px}.top .pill{padding:10px 16px;font-size:13px}.page{padding:30px 0 12px}.post{padding:12px;border-radius:18px}}
