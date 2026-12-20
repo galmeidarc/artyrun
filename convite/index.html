@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Página de apoio dos convites para desafios do app. Não dá acesso a nada sozinha:
        o convite só é validado dentro do app ArtyRun, com a pessoa logada.
-       O único script mostra na tela o código que já está no endereço (textContent)
-       e permite copiá-lo; nada é enviado a lugar nenhum. Sem recursos externos. -->
+       O único script mostra na tela o código que já está no endereço (textContent),
+       monta o botão "Abrir no ArtyRun" (endereço próprio do app) e permite copiar o
+       código; nada é enviado a lugar nenhum. Sem recursos externos. -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#FAF6ED">
@@ -18,12 +19,15 @@
     .logo { font-size: 28px; margin-bottom: 40px; }
     .logo b { font-family: Georgia, "Times New Roman", serif; font-weight: 900; letter-spacing: -1px; }
     h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 33px; line-height: 1.12; letter-spacing: -1.3px; margin: 0 0 16px; }
+    h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 22px; letter-spacing: -0.5px; margin: 32px 0 12px; }
     p { color: #716B63; font-size: 16px; line-height: 1.6; margin: 0 0 16px; }
     ol { padding-left: 20px; color: #37332D; font-size: 16px; line-height: 1.6; }
     li { margin-bottom: 10px; }
+    .open { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 26px; background: #171613; color: #FFFDF8; font-size: 17px; font-weight: 600; text-decoration: none; margin: 24px 0 10px; }
+    .hint { font-size: 14px; text-align: center; margin: 0 0 8px; }
     .code { font-family: Georgia, "Times New Roman", serif; font-size: 34px; letter-spacing: 3px; color: #171613; border: 1px solid #DED7C8; border-radius: 17px; padding: 18px; text-align: center; margin: 8px 0 24px; }
-    .code[hidden], .copy[hidden] { display: none; }
-    .copy { display: block; width: 100%; min-height: 48px; margin: -12px 0 24px; border: 1px solid #DED7C8; border-radius: 24px; background: #FFFDF8; color: #171613; font-size: 16px; font-weight: 600; }
+    .code[hidden], .copy[hidden], .open[hidden], .hint[hidden] { display: none; }
+    .copy { display: block; width: 100%; min-height: 48px; margin: -12px 0 24px; border: 1px solid #DED7C8; border-radius: 24px; background: #FFFDF8; color: #171613; font-size: 16px; font-weight: 600; font-family: inherit; }
     .habit { font-family: Georgia, "Times New Roman", serif; font-style: italic; color: #171613; margin-top: 40px; }
   </style>
 </head>
@@ -32,30 +36,42 @@
     <div class="logo" aria-label="ArtyRun"><b>Arty</b>Run</div>
     <h1>Você recebeu um convite para um desafio.</h1>
     <p>Pratique arte junto com quem convidou você. Os desafios funcionam dentro do app ArtyRun.</p>
+
+    <a class="open" id="open" href="artyrun://challenges/join" hidden>Abrir no ArtyRun</a>
+    <p class="hint" id="open-hint" hidden>Se o app não abrir, volte à conversa, <strong>toque e segure</strong> o link do convite e escolha <strong>Abrir no “ArtyRun”</strong>. Ou use o código abaixo.</p>
+
+    <h2>Entrar com o código</h2>
     <div class="code" id="code" hidden aria-label="Código do convite"></div>
     <button class="copy" id="copy" type="button" hidden>Copiar código</button>
     <ol>
-      <li>Copie o código acima e guarde-o.</li>
-      <li>Instale o <strong>ArtyRun</strong> no iPhone, abra o app e entre ou crie sua conta.</li>
-      <li>No <strong>Feed</strong>, toque em <strong>Entrar com código</strong>, cole o código e toque em <strong>Participar</strong>.</li>
+      <li>Copie o código acima.</li>
+      <li>Abra o <strong>ArtyRun</strong> no iPhone e entre na sua conta (ou crie uma).</li>
+      <li>Na aba <strong>Desafios</strong>, toque em <strong>+ Criar</strong> e depois em <strong>Entrar com código</strong>.</li>
+      <li>Cole o código (ou a mensagem inteira do convite), toque em <strong>Continuar</strong> e depois em <strong>Participar</strong>.</li>
     </ol>
-    <p>Se o app já estiver instalado, tocar no link do convite pelo iPhone abre o ArtyRun direto no desafio. O convite vale por 7 dias.</p>
+
+    <h2>Ainda não tem o app?</h2>
+    <p>O ArtyRun está em teste fechado no iPhone. Peça a quem convidou você o acesso ao teste (TestFlight), instale o app e depois use o código. Se você já tem o app, mantenha-o atualizado pelo TestFlight.</p>
+    <p>O convite vale por 7 dias.</p>
     <p class="habit">arte é hábito.</p>
   </main>
   <script>
     (function () {
       var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-      if (c.length === 8) {
-        var el = document.getElementById('code');
-        el.textContent = c.slice(0, 4) + ' ' + c.slice(4);
-        el.hidden = false;
-        var btn = document.getElementById('copy');
-        if (navigator.clipboard) {
-          btn.hidden = false;
-          btn.addEventListener('click', function () {
-            navigator.clipboard.writeText(c).then(function () { btn.textContent = 'Código copiado!'; });
-          });
-        }
+      if (c.length !== 8) return;
+      var el = document.getElementById('code');
+      el.textContent = c.slice(0, 4) + ' ' + c.slice(4);
+      el.hidden = false;
+      var open = document.getElementById('open');
+      open.href = 'artyrun://challenges/join?code=' + encodeURIComponent(c);
+      open.hidden = false;
+      document.getElementById('open-hint').hidden = false;
+      var btn = document.getElementById('copy');
+      if (navigator.clipboard) {
+        btn.hidden = false;
+        btn.addEventListener('click', function () {
+          navigator.clipboard.writeText(c).then(function () { btn.textContent = 'Código copiado!'; });
+        });
       }
     })();
   </script>
