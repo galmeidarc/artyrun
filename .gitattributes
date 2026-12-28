@@ -1,0 +1,2 @@
+# S14.1 (REV-07): HTML sempre com LF (o hash da CSP do convite depende disso).
+*.html text eol=lf
